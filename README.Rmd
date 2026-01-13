@@ -1,0 +1,32 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# quarto_titlepages_with_r
+
+<!-- badges: start -->
+<!-- badges: end -->
+
+The goal of quarto_titlepages_with_r is to ...
+
+## Rendering via R
+ 
+If you are rendering your Quarto document from R using `quarto::quarto_render()`, you must specify the correct format. 
+Using `output_format = "pdf"` will default to the standard PDF format and will **not** generate the title page.
+ 
+Instead, use:
+ 
+```{r}
+quarto::quarto_render("example.qmd", output_format = "titlepage-pdf")
+```
+ 
+See [setup.qmd](setup.qmd) for the runnable code to perform this rendering and [example.qmd](example.qmd) for the source document being rendered. This addresses [Issue #210](https://github.com/quarto-dev/quarto-r/issues/210).

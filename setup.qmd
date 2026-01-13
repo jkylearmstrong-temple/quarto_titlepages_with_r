@@ -1,0 +1,44 @@
+---
+title: "Setup and Teminal Use"
+format: pdf
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+```{r, eval=FALSE}
+# To add to an existing directory or update the extension if there have been new releases, cd to the directory and then:
+m <- "quarto install extension nmfs-opensci/quarto_titlepages --no-prompt"
+
+system(m)
+
+# this only needs to be done once per machine
+```
+
+```{r, eval=FALSE}
+[>] Downloading
+[>] Unzipping
+    Found 1 extension.
+
+The following changes will be made:
+titlepage   [Install]   3.3.11 (format)
+
+[>] Copying
+[>] Extension installation complete
+
+
+Learn more about this extension at:
+https://www.github.com/nmfs-opensci/quarto_titlepages#readme
+
+[1] 0
+```
+
+```{r, eval=FALSE}
+# Render a Quarto document with a custom title page
+
+library(quarto)
+quarto_render("example.qmd", output_format = "titlepage-pdf")
+```
+
+See <https://nmfs-opensci.github.io/quarto_titlepages/> for more information on using the title page extension.

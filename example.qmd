@@ -1,0 +1,70 @@
+---
+title: "Title Page Example with Background Image"
+author:
+- name: J Kyle Armstrong, PhD
+  orcid: 0000-0002-4269-0121
+  email: j.kyle.armstrong@temple.edu
+  affiliation: Lewis Katz School of Medicine at Temple University Center for Biostatistics & Epidemiology
+  roles: [methodology, software, visualization]
+  degrees:
+    - PhD
+- name: Huaqing Zhao, PhD
+  orcid: 0000-0002-0953-4768
+  affiliation: Lewis Katz School of Medicine at Temple University Center for Biostatistics & Epidemiology
+  roles: [supervision, methodology]
+  url: https://medicine.temple.edu/directory/huaqing-zhao-phd-ms
+  degress:
+    - PhD
+format: 
+  titlepage-pdf:
+    titlepage: bg-image
+    titlepage-bg-image: "img/corner-bg.png"
+    titlepage-logo: "img/logo.png"
+    titlepage-geometry: ["top=1in", "bottom=1in", "right=1in", "left=1in"]
+    documentclass: scrbook
+    classoption: ["oneside", "open=any"]
+    number-sections: true
+    titlepage-theme:
+      elements: ["\\titleblock", "\\authorblock", "\\vfill", "\\affiliationblock",  "\\logoblock", "\\footerblock"]
+      page-align: "left"
+      title-style: "plain"
+      title-fontstyle: ["large", "bfseries"]
+      title-space-after: "4\\baselineskip"
+      subtitle-fontstyle: ["large", "textit"]
+      author-style: "superscript-with-and"
+      author-fontstyle: "large"
+      affiliation-style: "numbered-list-with-correspondence"
+      affiliation-fontstyle: "large"
+      affiliation-space-after: "0pt"
+      footer-style: "plain"
+      footer-fontstyle: "large"
+      logo-size: "0.25\\textheight"
+      logo-space-after: "2\\baselineskip"
+      vrule-width: "1pt"
+      bg-image-size: "0.5\\paperwidth"
+      bg-image-location: "ULCorner"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
