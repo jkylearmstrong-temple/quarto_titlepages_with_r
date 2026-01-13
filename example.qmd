@@ -5,16 +5,17 @@ author:
   orcid: 0000-0002-4269-0121
   email: j.kyle.armstrong@temple.edu
   affiliation: Lewis Katz School of Medicine at Temple University Center for Biostatistics & Epidemiology
-  roles: [methodology, software, visualization]
+  roles: [supervision, methodology, software, visualization]
+  url: https://www.jefferson.edu/academics/colleges-schools-institutes/population-health/administration-faculty-staff/faculty/armstrong.html
   degrees:
     - PhD
-- name: Huaqing Zhao, PhD
-  orcid: 0000-0002-0953-4768
+- name: Person Two
+  orcid:
   affiliation: Lewis Katz School of Medicine at Temple University Center for Biostatistics & Epidemiology
-  roles: [supervision, methodology]
-  url: https://medicine.temple.edu/directory/huaqing-zhao-phd-ms
+  roles: [validation]
+  url: 
   degress:
-    - PhD
+    - MS
 format: 
   titlepage-pdf:
     titlepage: bg-image

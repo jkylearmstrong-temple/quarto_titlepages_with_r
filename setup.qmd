@@ -1,11 +1,25 @@
 ---
-title: "Setup and Teminal Use"
+title: "Setup and Terminal Use"
+author:
+- name: J Kyle Armstrong, PhD
+  orcid: 0000-0002-4269-0121
+  email: j.kyle.armstrong@temple.edu
+  affiliation: Lewis Katz School of Medicine at Temple University Center for Biostatistics & Epidemiology
+  roles: [supervision, methodology, software, visualization]
+  url: https://www.jefferson.edu/academics/colleges-schools-institutes/population-health/administration-faculty-staff/faculty/armstrong.html
+  degrees:
+    - PhD
 format: pdf
 ---
 
-## Quarto
+# Quarto Title Pages
 
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>. [quarto_titlepages](https://nmfs-opensci.github.io/quarto_titlepages/) is a Quarto extension for creating custom cover pages and title pages for PDF output. Pre-defined themes are available, but all themes can be customized. Static pages for copyright, dedication, etc. can be added after the title page, see additional information at <https://nmfs-opensci.github.io/quarto_titlepages/>
+
+
+# Install at project level 
+
+The extension needs to be installed at the project level:
 
 ```{r, eval=FALSE}
 # To add to an existing directory or update the extension if there have been new releases, cd to the directory and then:
@@ -13,7 +27,7 @@ m <- "quarto install extension nmfs-opensci/quarto_titlepages --no-prompt"
 
 system(m)
 
-# this only needs to be done once per machine
+# this only needs to be done once per project
 ```
 
 ```{r, eval=FALSE}
@@ -34,11 +48,29 @@ https://www.github.com/nmfs-opensci/quarto_titlepages#readme
 [1] 0
 ```
 
-```{r, eval=FALSE}
-# Render a Quarto document with a custom title page
-
+```{r}
 library(quarto)
-quarto_render("example.qmd", output_format = "titlepage-pdf")
+```
+
+# Render a document as you normally would:
+
+```{r}
+quarto::quarto_render(
+    "example.qmd", 
+    output_format = "pdf",
+    output_file = "example_pdf.pdf"
+    )
+```
+
+
+# Render a document with `quarto_titlepages` extension
+
+```{r}
+quarto_render(
+    "example.qmd", 
+    output_format = "titlepage-pdf",
+    output_file = "example_titlepage-pdf.pdf"
+    )
 ```
 
 See <https://nmfs-opensci.github.io/quarto_titlepages/> for more information on using the title page extension.

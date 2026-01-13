@@ -1,26 +1,25 @@
+true
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# quarto_titlepages_with_r
+# Rendering via R
 
-<!-- badges: start -->
-
-<!-- badges: end -->
-
-The goal of quarto_titlepages_with_r is to …
-
-## Rendering via R
+See [setup.qmd](setup.qmd) for the runnable code to perform this
+rendering and [example.qmd](example.qmd) for the source document being
+rendered. This addresses [Issue
+\#210](https://github.com/quarto-dev/quarto-r/issues/210).
 
 If you are rendering your Quarto document from R using
 `quarto::quarto_render()`, you must specify the correct format. Using
 `output_format = "pdf"` will default to the standard PDF format and will
-**not** generate the title page.
-
-Instead, use:
+**not** generate the title page. It is not enough to install the
+titlepage extension, you must also call it as an output format:
 
 ``` r
-quarto::quarto_render("example.qmd", output_format = "titlepage-pdf")
-#> - The project is out-of-sync -- use `renv::status()` for details.
+quarto::quarto_render(
+  "example.qmd",
+  output_format = "titlepage-pdf"
+)
 #> 
 #> 
 #> processing file: example.qmd
@@ -55,20 +54,21 @@ quarto::quarto_render("example.qmd", output_format = "titlepage-pdf")
 #>       email: j.kyle.armstrong@temple.edu
 #>       affiliation: Lewis Katz School of Medicine at Temple University Center for Biostatistics & Epidemiology
 #>       roles:
+#>         - supervision
 #>         - methodology
 #>         - software
 #>         - visualization
+#>       url: https://www.jefferson.edu/academics/colleges-schools-institutes/population-health/administration-faculty-staff/faculty/armstrong.html
 #>       degrees:
 #>         - PhD
-#>     - name: Huaqing Zhao, PhD
-#>       orcid: 0000-0002-0953-4768
+#>     - name: Person Two
+#>       orcid: null
 #>       affiliation: Lewis Katz School of Medicine at Temple University Center for Biostatistics & Epidemiology
 #>       roles:
-#>         - supervision
-#>         - methodology
-#>       url: https://medicine.temple.edu/directory/huaqing-zhao-phd-ms
+#>         - validation
+#>       url: null
 #>       degress:
-#>         - PhD
+#>         - MS
 #>   titlepage: bg-image
 #>   titlepage-bg-image: img/corner-bg.png
 #>   titlepage-logo: img/logo.png
@@ -125,7 +125,7 @@ quarto::quarto_render("example.qmd", output_format = "titlepage-pdf")
 #> Output created: example.pdf
 ```
 
-See [setup.qmd](setup.qmd) for the runnable code to perform this
-rendering and [example.qmd](example.qmd) for the source document being
-rendered. This addresses [Issue
-\#210](https://github.com/quarto-dev/quarto-r/issues/210).
+I created this repo thinking that `output_format = "titlepage-pdf"` was
+not going to be supported, it turns out it already is! I don’t know if
+they are requesting or if it is possible for the `render` button
+dropdown on R-Studio to have this option.
